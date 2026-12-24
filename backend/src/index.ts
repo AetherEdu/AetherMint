@@ -161,6 +161,9 @@ const jobRoutes = loadRoute('./routes/jobRoutes');
 // Unified payments routes — Issue #391 (Stripe fiat + Stellar crypto)
 // @ts-ignore
 const paymentsRoutes = loadRoute('./routes/payments');
+// Enrollment routes — Issue #457
+// @ts-ignore
+const enrollmentRoutes = loadRoute('./routes/enrollmentRoutes');
 // Marketplace dispute resolution and arbitration — Issue #394
 // @ts-ignore
 const disputesRoutes = loadRoute('./routes/disputes');
@@ -301,6 +304,7 @@ app.use('/api/dashboard', dashboardRoutes);
 
 // Unified payments — Issue #391
 app.use('/api/payments', paymentsRoutes);
+app.use('/api/enrollments', enrollmentRoutes);
 app.use('/api/disputes', disputesRoutes);
 
 // Autonomous Agents routes
@@ -433,6 +437,7 @@ app.use('/api/v1/agi-tutor', agiTutorRoutes);
 app.use('/api/v1/analytics', analyticsRoutes);
 app.use('/api/v1/dashboard', dashboardRoutes);
 app.use('/api/v1/payments', paymentsRoutes);
+app.use('/api/v1/enrollments', enrollmentRoutes);
 app.use('/api/v1/disputes', disputesRoutes);
 app.use('/api/v1/autonomous-agents', autonomousAgentsRoutes);
 app.use('/api/v1/gamification', gamificationRoutes);
