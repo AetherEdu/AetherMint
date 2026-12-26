@@ -313,6 +313,11 @@ app.use('/api/autonomous-agents', autonomousAgentsRoutes);
 const gamificationRoutes = loadRoute('./routes/gamification');
 app.use('/api/gamification', gamificationRoutes);
 
+// Competitive Leaderboard routes (anti-cheat & milestone achievements) — Issue #396
+// @ts-ignore
+const leaderboardRoutes = loadRoute('./routes/leaderboard');
+app.use('/api/leaderboard', leaderboardRoutes);
+
 // Bridge routes
 // @ts-ignore
 const bridgeRoutes = loadRoute('./routes/bridge');
