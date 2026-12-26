@@ -1,6 +1,7 @@
 const jwt = require('jsonwebtoken');
 const { hasPermission, hasRoleLevel, UserRole } = require('../utils/roles');
 const { AuthError, ForbiddenError } = require('../utils/errors');
+const { getJwtSecret } = require('../config/jwt');
 
 /**
  * JWT Authentication Middleware
@@ -14,7 +15,14 @@ const authenticateToken = (req, res, next) => {
     return next(new AuthError('Authentication required'));
   }
 
-  jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key', (err, user) => {
+  let jwtSecret;
+  try {
+    jwtSecret = getJwtSecret();
+  } catch (err) {
+    return next(new AuthError('Authentication service is misconfigured'));
+  }
+
+  jwt.verify(token, jwtSecret, (err, user) => {
     if (err) {
       return next(new AuthError('Invalid or expired token'));
     }

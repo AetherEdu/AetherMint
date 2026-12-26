@@ -20,6 +20,7 @@ import { setSyncWebsocketEmitter } from './services/syncService';
 import { initCollaborationService } from './services/initCollaboration';
 import presenceService from './services/presence';
 import redisConfig from './config/redis';
+import { assertJwtSecretConfigured } from './config/jwt';
 import {
   registerShutdownHandlers,
   shutdownGuard,
@@ -595,6 +596,9 @@ let wsMetricsInterval: ReturnType<typeof setInterval> | undefined;
 
 async function startServer() {
   try {
+    // Fail fast if JWT_SECRET is missing, too short, or a known insecure default (Issue #450)
+    assertJwtSecretConfigured();
+
     // Ensure Mongoose indexes are created on existing collections (Issue #168)
     await ensureMongooseIndexes();
 

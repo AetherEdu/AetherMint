@@ -1,5 +1,5 @@
 process.env.NODE_ENV = 'test';
-process.env.JWT_SECRET = 'test-jwt-secret';
+process.env.JWT_SECRET = 'test-jwt-secret-key-for-unit-tests-0123456789';
 process.env.STELLAR_NETWORK = 'testnet';
 
 console.log('Testing in environment:', process.env.NODE_ENV);
