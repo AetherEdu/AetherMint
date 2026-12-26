@@ -5,6 +5,7 @@ const { authenticateToken, requireAdmin, requirePermission } = require('../middl
 const { UserRole, PERMISSIONS } = require('../utils/roles');
 const { authLimiter } = require('../middleware/rateLimiter');
 const securityService = require('../services/securityService');
+const { getJwtSecret } = require('../config/jwt');
 const router = express.Router();
 
 /**
@@ -30,7 +31,7 @@ function generateToken(user) {
       role: user.role,
       email: user.email 
     },
-    process.env.JWT_SECRET || 'your-secret-key',
+    getJwtSecret(),
     { expiresIn: '24h' }
   );
 }

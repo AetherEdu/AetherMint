@@ -7,6 +7,7 @@ import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { UserRole } from '../models/User';
 import { AuthError, ForbiddenError } from '../utils/errors';
+import { getJwtSecret } from '../config/jwt';
 
 export interface AuthenticatedRequest extends Request {
   user?: {
@@ -30,10 +31,7 @@ export const authMiddleware = async (
       return next(new AuthError('Access denied. No token provided.'));
     }
 
-    const jwtSecret = process.env.JWT_SECRET;
-    if (!jwtSecret) {
-      throw new Error('JWT_SECRET is not defined');
-    }
+    const jwtSecret = getJwtSecret();
 
     const decoded = jwt.verify(token, jwtSecret) as any;
 
@@ -95,11 +93,7 @@ export const optionalAuth = async (
       next();
       return;
     }
-    const jwtSecret = process.env.JWT_SECRET;
-    if (!jwtSecret) {
-      next();
-      return;
-    }
+    const jwtSecret = getJwtSecret();
     const decoded = jwt.verify(token, jwtSecret) as any;
     (req as any).user = {
       id: decoded.id,

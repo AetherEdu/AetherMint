@@ -7,6 +7,7 @@ const {
   resetRateLimitCounter,
 } = require('../utils/redis');
 const securityConfig = require('../config/security');
+const { getJwtSecret } = require('../config/jwt');
 const logger = require('../utils/logger');
 const { RateLimitError, ServiceUnavailableError } = require('../utils/errors');
 
@@ -25,7 +26,7 @@ const getAuthenticatedUser = (req) => {
 
   try {
     const token = authorization.slice(7);
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
+    const decoded = jwt.verify(token, getJwtSecret());
     const id = decoded.id || decoded.sub;
     if (!id) return null;
     return { id: String(id), role: String(decoded.role || '').toLowerCase() };

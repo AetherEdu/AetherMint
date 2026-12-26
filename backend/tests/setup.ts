@@ -10,7 +10,7 @@ config({ path: '.env.test' });
 
 // Set test database configuration
 process.env.NODE_ENV = 'test';
-process.env.JWT_SECRET = 'test-jwt-secret-key';
+process.env.JWT_SECRET = 'test-jwt-secret-key-for-unit-tests-0123456789';
 process.env.STELLAR_DISTRIBUTION_ACCOUNT = 'GD5DQHPMKYQYJQG7SWPGLXQ4YHJAKH7PBLQKF2QZQK2UJ5Q2Q';
 
 // Mock console methods to reduce noise in tests

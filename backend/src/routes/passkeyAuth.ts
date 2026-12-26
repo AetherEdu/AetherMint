@@ -224,7 +224,7 @@ router.post(
       const jwt = require('jsonwebtoken');
       const token = jwt.sign(
         { id: result.userId },
-        process.env.JWT_SECRET || 'your-secret-key',
+        require('../config/jwt').getJwtSecret(),
         { expiresIn: '24h' }
       );
 
@@ -446,7 +446,7 @@ router.post(
       const jwt = require('jsonwebtoken');
       const token = jwt.sign(
         { id: result.userId, recovery: true },
-        process.env.JWT_SECRET || 'your-secret-key',
+        require('../config/jwt').getJwtSecret(),
         { expiresIn: '1h' }
       );
 
